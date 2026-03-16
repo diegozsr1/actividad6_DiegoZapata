@@ -11,8 +11,9 @@ export class UsersService {
   private httpClient = inject(HttpClient);
   private baseUrl: string = "https://peticiones.online/api/users";
 
-  getAllUsers(): Promise<IResponse> {
-    return lastValueFrom(this.httpClient.get<IResponse>(this.baseUrl));
+  getAllUsers(page: number): Promise<IResponse> {
+    const url = `${this.baseUrl}?page=${page}`;
+    return lastValueFrom(this.httpClient.get<IResponse>(url));
   }
 
   getById(id: number): Promise<IUser> {

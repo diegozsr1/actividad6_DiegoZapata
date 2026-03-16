@@ -1,6 +1,11 @@
 <section class="container mt-3">
     <h2>Users</h2>
     <hr>
+    
+    <div class="d-flex justify-content-between py-2">
+        <button class="btn btn-danger" (click)="goToPrev()">Prev</button>
+        <button class="btn btn-danger" (click)="goToNext()">Next</button>
+    </div>
     <div class="row g-3">
         
         @for (user of arrayUsers(); track user.id) {
