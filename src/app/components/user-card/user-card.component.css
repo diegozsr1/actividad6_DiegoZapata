@@ -1,0 +1,12 @@
+.svg{
+    max-width: 40px;
+}
+
+.enlace {
+    cursor: pointer;
+}
+
+.perfil {
+    padding: 5px;
+    border-radius: 50%;
+}
