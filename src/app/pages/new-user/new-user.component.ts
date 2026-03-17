@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
+import { UserFormComponent } from "../../components/user-form/user-form.component";
 
 @Component({
   selector: 'app-new-user',
-  imports: [],
+  imports: [UserFormComponent],
   templateUrl: './new-user.component.html',
   styleUrl: './new-user.component.css',
 })

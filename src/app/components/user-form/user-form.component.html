@@ -1,1 +1,43 @@
-<p>user-form works!</p>
+<form [formGroup]="userForm" (ngSubmit)="getDataForm()">
+    <div class="mb-3">
+        <label for="first-name" class="form-label">First Name</label>
+        <input type="text" class="form-control" id="first-name" placeholder="Nombre de usuario" formControlName="first_name">
+        @if (checkControl('first_name', 'required')) {
+            <p class="error">Campo requerido</p>
+        }
+        @if (checkControl('first_name', 'minlength')) {
+            <p class="error">Minimo 3 caracteres</p>
+        }
+    </div>
+    <div class="mb-3">
+        <label for="last-name" class="form-label">Last Name</label>
+        <input type="text" class="form-control" id="last-name" placeholder="Apellido de usuario" formControlName="last_name">
+        @if (checkControl('last_name', 'required')) {
+            <p class="error">Campo requerido</p>
+        }
+        @if (checkControl('last_name', 'minlength')) {
+            <p class="error">Minimo 3 caracteres</p>
+        }
+    </div>
+    <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control" id="email" placeholder="Email de usuario" formControlName="email">
+        @if (checkControl('email', 'required')) {
+            <p class="error">Campo requerido</p>
+        }
+        @if (checkControl('email', 'pattern')) {
+            <p class="error">Formato de email inválido</p>
+        }
+    </div>
+    <div class="mb-3">
+        <label for="img" class="form-label">Profile Picture</label>
+        <input type="text" class="form-control" id="img" placeholder="Foto de peril vía URL" formControlName="image">
+        @if (checkControl('image', 'required')) {
+            <p class="error">Campo requerido</p>
+        }
+        @if (checkControl('image', 'pattern')) {
+            <p class="error">Formato de url inválido</p>
+        }
+    </div>
+    <button type="submit" class="btn btn-danger" [disabled]="!userForm.valid">Guardar</button>
+</form>
