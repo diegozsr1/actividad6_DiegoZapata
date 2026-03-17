@@ -1,0 +1,18 @@
+span {
+    font-weight: 700;
+}
+
+
+.imagen-perfil{
+    max-width: 400px;
+}
+
+.boton{
+    border: 1px solid tomato;
+    padding: 10px 30px;
+    background-color: white;
+}
+
+.boton:hover{
+    background-color: rgb(253, 207, 207);
+}

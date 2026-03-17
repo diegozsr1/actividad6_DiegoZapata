@@ -5,7 +5,7 @@ import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-user-page',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './user-page.component.html',
   styleUrl: './user-page.component.css',
 })
