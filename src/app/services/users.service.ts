@@ -16,7 +16,9 @@ export class UsersService {
     return lastValueFrom(this.httpClient.get<IResponse>(url));
   }
 
-  getById(id: number): Promise<IUser> {
-    return lastValueFrom(this.httpClient.get<IUser>(`${this.baseUrl}/${id}`));
-  }
+  getById(_id: string): Promise<IUser> {
+  return lastValueFrom(this.httpClient.get<IUser>(`${this.baseUrl}/${_id}`)
+  );
+}
+
 }

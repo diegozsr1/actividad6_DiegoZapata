@@ -4,7 +4,7 @@
 <h5 class="card-title">{{miUser()?.first_name}} {{miUser()?.last_name}}</h5>
 <hr>
 <div class="d-flex flex-row justify-content-between align-items-center">
-    <div class="d-flex flex-column align-items-center enlace">
+    <div class="d-flex flex-column align-items-center enlace" [routerLink]="['/user', miUser()?._id]">
         <img src="/svg/search-svgrepo-com.svg" class="svg">
         <p>Ver detalle</p>
     </div>
