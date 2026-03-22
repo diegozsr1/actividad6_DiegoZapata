@@ -1,5 +1,6 @@
-import { Component, input, signal } from '@angular/core';
+import { Component, inject, input, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { UsersService } from '../../services/users.service';
 
 @Component({
   selector: 'app-user-form',
@@ -9,6 +10,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 })
 export class UserFormComponent {
   userForm: FormGroup;
+  userService = inject(UsersService)
   constructor(){
     this.userForm = new FormGroup({
       first_name: new FormControl("", [
@@ -29,8 +31,22 @@ export class UserFormComponent {
       ])
     })
   }
-  getDataForm(){
+  async getDataForm(){
     console.log(this.userForm.value);
+    
+    try{
+      const response = await this.userService.insert(this.userForm.value)
+      if (response.last_name) {
+        console.log(response);
+        
+      }
+    } catch(error){
+      console.log(error);
+      
+    }
+    
+
+    this.userForm.reset();
   }
 
   checkControl(controlName: string, errorName: string): boolean | undefined {

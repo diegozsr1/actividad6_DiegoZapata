@@ -19,6 +19,9 @@ export class UsersService {
   getById(_id: string): Promise<IUser> {
   return lastValueFrom(this.httpClient.get<IUser>(`${this.baseUrl}/${_id}`)
   );
-}
+  }
 
+  insert (user: IUser): Promise<IUser> {
+    return lastValueFrom(this.httpClient.post<IUser>(this.baseUrl, user ))
+  }
 }
