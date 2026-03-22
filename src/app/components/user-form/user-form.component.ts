@@ -22,7 +22,6 @@ export class UserFormComponent {
     if(this.userId()){
       this.butonText = "Update"
       this.user.set(await this.userService.getById(this.userId()!))
-      console.log(this.user());
       this.userForm.patchValue({
         first_name: this.user()?.first_name,
         last_name: this.user()?.last_name,
