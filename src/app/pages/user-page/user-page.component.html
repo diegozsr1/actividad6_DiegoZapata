@@ -9,7 +9,7 @@
         <p><span>Email:</span> {{user()?.email}}</p>
         <div class="d-flex">
         <button class="boton rounded-start border-end-0" [routerLink]="['/update-user', user()?._id]">Actualizar</button>
-        <button class="boton">Eliminar</button>
+        <button class="boton" (click)="showModal()">Eliminar</button>
         <button class="boton rounded-end border-start-0" [routerLink]="['/home']">Volver al listado</button>
         </div>
     </div>
