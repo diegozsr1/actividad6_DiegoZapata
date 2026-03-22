@@ -9,6 +9,6 @@ export const routes: Routes = [
     {path: 'home', component: HomeComponent},
     {path: 'new-user', component: NewUserComponent },
     {path: 'user/:_id', component: UserPageComponent },
-    {path: 'update-user/:id', component: UpdateUserComponent },
+    {path: 'update-user/:_id', component: UpdateUserComponent },
     {path: '**', redirectTo: 'home' }
 ];
