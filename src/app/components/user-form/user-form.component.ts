@@ -25,7 +25,7 @@ export class UserFormComponent {
       ]),
       image: new FormControl("", [
         Validators.required,
-        Validators.pattern("/^(http[s]?:\/\/){0,1}(www\.){0,1}[a-zA-Z0-9\.\-]+\.[a-zA-Z]{2,5}[\.]{0,1}/")
+        Validators.pattern("^https?:\\/\\/[^\\s]+\\.(png|jpg|jpeg|gif|webp|svg)(\\?[^\\s]*)?$")
       ])
     })
   }
