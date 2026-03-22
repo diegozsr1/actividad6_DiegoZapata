@@ -1,1 +1,19 @@
-<p>user-card works!</p>
+<figure>
+    <img [src]="miUser()?.image" class="perfil">
+</figure>
+<h5 class="card-title">{{miUser()?.first_name}} {{miUser()?.last_name}}</h5>
+<hr>
+<div class="d-flex flex-row justify-content-between align-items-center">
+    <div class="d-flex flex-column align-items-center enlace" [routerLink]="['/user', miUser()?._id]">
+        <img src="/svg/search-svgrepo-com.svg" class="svg">
+        <p>Ver detalle</p>
+    </div>
+    <div class="d-flex flex-column align-items-center enlace" [routerLink]="['/update-user', miUser()?._id]">
+        <img src="/svg/refresh-cw-alt-2-svgrepo-com.svg" class="svg">
+        <p>Actualizar</p>
+    </div>
+    <div class="d-flex flex-column align-items-center enlace" (click)="showModal()">
+        <img src="/svg/trash-bin-trash-svgrepo-com.svg" class="svg">
+        <p>Eliminar</p>
+    </div> 
+</div>
