@@ -24,4 +24,8 @@ export class UsersService {
   insert (user: IUser): Promise<IUser> {
     return lastValueFrom(this.httpClient.post<IUser>(this.baseUrl, user ))
   }
+
+  deleteById(_id: string | undefined): Promise<IUser> {
+    return lastValueFrom(this.httpClient.delete<IUser>(`${this.baseUrl}/${_id}`))
+  }
 }
