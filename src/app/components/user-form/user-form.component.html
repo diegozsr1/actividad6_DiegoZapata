@@ -31,7 +31,7 @@
     </div>
     <div class="mb-3">
         <label for="img" class="form-label">Profile Picture</label>
-        <input type="text" class="form-control" id="img" placeholder="Foto de peril vía URL" formControlName="image">
+        <input type="text" class="form-control" id="img" placeholder="Foto de perfil vía URL" formControlName="image">
         @if (checkControl('image', 'required')) {
             <p class="error">Campo requerido</p>
         }
@@ -39,5 +39,5 @@
             <p class="error">Formato de url inválido</p>
         }
     </div>
-    <button type="submit" class="btn btn-danger" [disabled]="!userForm.valid">Guardar</button>
+    <button type="submit" class="btn btn-danger" [disabled]="!userForm.valid">{{butonText}}</button>
 </form>
