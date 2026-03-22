@@ -17,6 +17,8 @@ export class UserPageComponent {
  router = inject(Router)
 
  async ngOnInit(){
+  console.log(this._id());
+  
   this.user.set(await this.userService.getById(this._id()));
   if(this._id() != this.user()?._id){
     this.router.navigate(['/home'])
