@@ -3,6 +3,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { UsersService } from '../../services/users.service';
 import { IUser } from '../../interfaces/iuser.interface';
 import { email } from '@angular/forms/signals';
+import { toast } from 'ngx-sonner';
 
 @Component({
   selector: 'app-user-form',
@@ -65,9 +66,10 @@ export class UserFormComponent {
   async saveUser(){
     try{
       const response = await this.userService.insert(this.userForm.value)
-      if (response.last_name) {
+      if (response) {
         console.log(response); 
         console.log("Guardado");
+        toast.success('Usuario creado')
          
       }
     } catch(error){
@@ -82,6 +84,7 @@ export class UserFormComponent {
       if(response)
         console.log(response);
         console.log("actualizado");
+        toast.success('Usuario actualizado')
         
     } catch (error) {
       console.log(error);  
